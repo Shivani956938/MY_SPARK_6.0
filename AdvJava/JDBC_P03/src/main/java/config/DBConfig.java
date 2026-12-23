@@ -1,0 +1,23 @@
+package config;
+
+import java.sql.*;
+
+public class DBConfig {
+    static String url="jdbc:mysql://localhost:3306/Spark_6";
+    static String password = "Sky@2025Cloud!";
+    static String username = "root";
+
+    public static Statement getInstance() {
+        try {
+            Connection connection = DriverManager.getConnection(url, username, password);
+            Statement statement = connection.createStatement();
+
+            return statement;
+
+        } catch(SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+
+    }
+}

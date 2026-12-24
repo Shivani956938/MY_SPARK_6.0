@@ -1,0 +1,163 @@
+package org.cfs;
+
+import java.sql.*;
+
+
+public class StudentService{
+
+    public void addStudent(Student student){
+        String sql = """
+                INSERT INTO students(name,email,course,marks)VALUES (?,?,?,?)
+                """;
+
+        try{
+
+            Connection connection = config.DBConfig.getConnection();
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+
+            preparedStatement.setString(1, student.getName());
+            preparedStatement.setString(2, student.getEmail());
+            preparedStatement.setString(3, student.getCourse());
+            preparedStatement.setDouble(4, student.getMarks());
+
+            int rowSAffected = preparedStatement.executeUpdate();
+
+            if (rowSAffected>0){
+                System.out.println("Student added successfully");
+            }else{
+                System.out.println("Student not added");
+            }
+
+        }catch(SQLException e){
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+
+    public void viewAllStudent(){
+        String sql = "SELECT * FROM students";
+
+        try{
+            Connection connection = config.DBConfig.getConnection();
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            ResultSet resultSet = preparedStatement.executeQuery();
+
+            System.out.println();
+            System.out.println("STUDENT RECORD");
+            System.out.println("----------------------------------------------------------------");
+            boolean found = false;
+            while(resultSet.next()){
+
+
+                int id = resultSet.getInt("id");
+                String name = resultSet.getString("name");
+                String email = resultSet.getString("email");
+                String course = resultSet.getString("course");
+                double marks = resultSet.getDouble("marks");
+
+                System.out.println("Id: " + id);
+                System.out.println("Name: " + name);
+                System.out.println("Email: " + email);
+                System.out.println("Course: " + course);
+                System.out.println("Marks: " + marks);
+
+                System.out.println("-------------------------------------------------------------");
+                preparedStatement.close();
+                connection.close();
+            }
+        } catch (SQLException e) {
+            System.out.println("Error: " + e.getMessage());;
+        }
+    }
+
+    public void searchStudent(int id)
+    {
+        String sql= """
+                SELECT * FROM students where id=?
+                """;
+
+        try {
+            Connection connection = config.DBConfig.getConnection();
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setInt(1,id);
+
+            ResultSet resultSet = preparedStatement.executeQuery();
+            if(resultSet.next())
+            {
+                System.out.println();
+                System.out.println("Student found.");
+
+                System.out.println("ID: "+resultSet.getInt("id"));
+                System.out.println("name: "+resultSet.getString("name"));
+                System.out.println("email: "+resultSet.getString("email"));
+                System.out.println("course: "+resultSet.getString("course"));
+                System.out.println("marks: "+resultSet.getDouble("marks"));
+
+            }
+            else{
+                System.out.println("Student not found.");
+            }
+
+            preparedStatement.close();
+            connection.close();
+        } catch (SQLException e) {
+            System.out.println("Error: " + e.getMessage());;
+        }
+    }
+
+
+    public void updateStudent(Student student) {
+
+        String sql = "UPDATE students SET name=?, email=?, course=?, marks=? WHERE id=?";
+
+        try{
+            Connection connection = config.DBConfig.getConnection();
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setString(1, student.getName());
+            preparedStatement.setString(2, student.getEmail());
+            preparedStatement.setString(3, student.getCourse());
+            preparedStatement.setDouble(4, student.getMarks());
+            preparedStatement.setInt(5, student.getId());
+
+
+            int rows = preparedStatement.executeUpdate();
+
+            if (rows > 0) {
+                System.out.println("Student Updated Successfully!");
+            } else {
+                System.out.println("Student Not Found!");
+            }
+            preparedStatement.close();
+            connection.close();
+
+        } catch (SQLException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+
+    public void deleteStudent(int id){
+        String sql = """
+                DELETE FROM students WHERE id =?
+                """;
+
+        try{
+            Connection connection = config.DBConfig.getConnection();
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setInt(1, id);
+            int rows = preparedStatement.executeUpdate();
+
+            if(rows>0){
+                System.out.println("Student deleted successfully");
+            }else{
+                System.out.println("Student not found");
+            }
+            preparedStatement.close();
+            connection.close();
+
+        }catch(SQLException e){
+            System.out.println("Error: " + e.getMessage());
+        }finally {
+
+        }
+    }
+
+}

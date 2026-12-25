@@ -1,5 +1,7 @@
 package org.cfs;
 
+import org.cfs.Config.DBConfig;
+
 import java.sql.*;
 
 
@@ -12,7 +14,7 @@ public class StudentService{
 
         try{
 
-            Connection connection = config.DBConfig.getConnection();
+            Connection connection = DBConfig.getConnection();
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
 
             preparedStatement.setString(1, student.getName());
@@ -20,13 +22,16 @@ public class StudentService{
             preparedStatement.setString(3, student.getCourse());
             preparedStatement.setDouble(4, student.getMarks());
 
-            int rowSAffected = preparedStatement.executeUpdate();
+            int rowAffected = preparedStatement.executeUpdate();
 
-            if (rowSAffected>0){
+            if (rowAffected>0){
                 System.out.println("Student added successfully");
             }else{
                 System.out.println("Student not added");
             }
+
+            preparedStatement.close();
+            connection.close();
 
         }catch(SQLException e){
             System.out.println("Error: " + e.getMessage());
@@ -37,14 +42,13 @@ public class StudentService{
         String sql = "SELECT * FROM students";
 
         try{
-            Connection connection = config.DBConfig.getConnection();
+            Connection connection = DBConfig.getConnection();
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             ResultSet resultSet = preparedStatement.executeQuery();
 
             System.out.println();
             System.out.println("STUDENT RECORD");
             System.out.println("----------------------------------------------------------------");
-            boolean found = false;
             while(resultSet.next()){
 
 
@@ -61,9 +65,12 @@ public class StudentService{
                 System.out.println("Marks: " + marks);
 
                 System.out.println("-------------------------------------------------------------");
-                preparedStatement.close();
-                connection.close();
+
             }
+            resultSet.close();
+            preparedStatement.close();
+            connection.close();
+
         } catch (SQLException e) {
             System.out.println("Error: " + e.getMessage());;
         }
@@ -76,7 +83,7 @@ public class StudentService{
                 """;
 
         try {
-            Connection connection = config.DBConfig.getConnection();
+            Connection connection = DBConfig.getConnection();
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setInt(1,id);
 
@@ -110,7 +117,7 @@ public class StudentService{
         String sql = "UPDATE students SET name=?, email=?, course=?, marks=? WHERE id=?";
 
         try{
-            Connection connection = config.DBConfig.getConnection();
+            Connection connection = DBConfig.getConnection();
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setString(1, student.getName());
             preparedStatement.setString(2, student.getEmail());
@@ -140,7 +147,7 @@ public class StudentService{
                 """;
 
         try{
-            Connection connection = config.DBConfig.getConnection();
+            Connection connection = DBConfig.getConnection();
             PreparedStatement preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setInt(1, id);
             int rows = preparedStatement.executeUpdate();

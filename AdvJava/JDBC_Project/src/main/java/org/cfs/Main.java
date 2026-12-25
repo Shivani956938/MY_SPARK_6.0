@@ -21,12 +21,18 @@ public class Main {
             System.out.println("5. Delete Student");
             System.out.println("6. Exit the Application");
 
+            System.out.println("Enter your choice : ");
+
             choice = scanner.nextInt();
             scanner.nextLine();
 
             switch(choice){
 
                 case 1:
+                    System.out.println("Enter your id : ");
+                    int id = scanner.nextInt();
+                    scanner.nextLine();
+
                     System.out.println("Enter student name 😊: ");
                     String name = scanner.nextLine();
 
@@ -40,7 +46,7 @@ public class Main {
                     double marks = scanner.nextDouble();
                     scanner.nextLine();
 
-                    Student student = new Student(name , email , course , marks);
+                    Student student = new Student( name, id , email , course , marks);
                     stuService.addStudent(student);
                     break;
 
@@ -50,11 +56,17 @@ public class Main {
 
                 case 3:
                     System.out.println("Enter the student ID : ");
-                    int id = scanner.nextInt();
-                    stuService.searchStudent(id);
+                    int searchId = scanner.nextInt();
+                    stuService.searchStudent(searchId);
                     break;
 
                 case 4:
+                    scanner.nextLine();
+
+                    System.out.println("So You Want to Update me 😒");
+
+                    System.out.println("Enter new Id : ");
+                    int newId = scanner.nextInt();
                     scanner.nextLine();
 
                     System.out.println("So You Want to Update me 😒");
@@ -69,10 +81,7 @@ public class Main {
 
                     System.out.println("Enter new Marks : ");
                     double newMarks = scanner.nextDouble();
-                    scanner.nextLine();
 
-                    System.out.println("Enter new Id : ");
-                    int newId = scanner.nextInt();
 
                     Student updatedStudent = new Student (newName, newEmail, newCourse, newMarks);
                     updatedStudent.setId(newId);

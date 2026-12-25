@@ -21,6 +21,9 @@ public class Student {
     public Student(String name, String email, String course, double marks) {
     }
 
+    public Student(int id, Object o, String name, String email, String course, double marks) {
+    }
+
     public int getId() {
         return id;
     }

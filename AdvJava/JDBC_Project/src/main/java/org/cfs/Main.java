@@ -100,7 +100,7 @@ public class Main {
                     break;
 
                 default:
-                    System.out.println("You Entered Wrong Choice 🤦‍♀️");
+                    System.out.println("You Entered Wrong Choice ");
 
             }
 
